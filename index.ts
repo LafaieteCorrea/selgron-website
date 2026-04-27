@@ -1,9 +1,11 @@
-// Polyfills (URL e FormData) tem que ser o PRIMEIRO import de TODO o app,
-// antes de expo/App/qualquer outra lib que possa usar. Sem isso, Hermes
-// em release build crasha com "Property 'FormData' doesn't exist".
-import './polyfills';
-
+// IMPORTANTE: 'expo' precisa rodar PRIMEIRO. Ele dispara o InitializeCore
+// do React Native, que via setUpXHR.js faz polyfillGlobal('URL', ...) com
+// a versao limitada do RN (sem setter de protocol). Se importarmos
+// './polyfills' antes, nosso URL do whatwg-url eh SOBREESCRITO pelo RN
+// e o supabase crasha em release com:
+//   "TypeError: Cannot assign to property 'protocol' which has only a getter"
 import { registerRootComponent } from 'expo';
+import './polyfills';
 
 import App from './App';
 

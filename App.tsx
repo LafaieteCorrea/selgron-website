@@ -1,8 +1,6 @@
-// ATENCAO: './polyfills' tem que ser o PRIMEIRO import — configura URL
-// e FormData globais antes de qualquer outra lib (ex: supabase-js) tentar
-// usar. Se trocar de ordem, o app crasha no boot em Hermes/release.
-import './polyfills';
-
+// Polyfills sao instalados pelo index.ts (apos o setUpXHR do RN). Nao
+// importe './polyfills' aqui — fazer isso volta a quebrar a ordem em
+// release (URL do whatwg-url eh sobreescrita pelo URL minimal do RN).
 import React, { useState, useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
